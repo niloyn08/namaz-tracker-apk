@@ -31,6 +31,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Namaz-Tracker-v1.0.apk
-          gh release delete v1.0 --yes || true
-          gh release create v1.0 Namaz-Tracker-v1.0.apk --title "Namaz Tracker v1.0" --notes "Direct installable Android APK"
+          VERSION=$(grep 'versionName' app/build.gradle | head -1 | sed 's/.*"\(.*\)".*/\1/')
+          TAG="v${VERSION}"
+          APK_NAME="Namaz-Tracker-${TAG}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
+          gh release delete "$TAG" --yes || true
+          gh release create "$TAG" "$APK_NAME" --title "Namaz Tracker ${TAG}" --notes "Live multi-institution prayer times (AlAdhan API), Hanafi/Shafi'i toggle, daily auto-sync & offline save, and GitHub release auto-update check." --latest
