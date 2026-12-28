@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Extract Android project
-        run: unzip -o namaz-tracker-android-apk-builder.zip -x ".github/*"
+        run: base64 -d namaz-tracker-project.txt > project.zip && unzip -o project.zip -x ".github/*"
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
