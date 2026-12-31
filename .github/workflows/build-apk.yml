@@ -26,6 +26,8 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Build Debug APK
+        env:
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID || secrets.GOOGLE_CLIENT_ID || '' }}
         run: gradle assembleDebug
       - name: Publish Direct APK Release
         env:
